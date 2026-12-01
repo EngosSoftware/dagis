@@ -3,7 +3,7 @@
       `cargo install task-commander`
 
 .vars
-  .RUST_TOOLCHAIN +1.85.0
+  .RUST_TOOLCHAIN +1.88.0
 
 .profile stable
   .vars

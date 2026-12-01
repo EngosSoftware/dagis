@@ -8,7 +8,7 @@ repository = "https://github.com/EngosSoftware/clars.git"
 keywords = ["command", "line", "arguments", "resolver"]
 categories = ["command-line-utilities"]
 license = "MIT OR Apache-2.0"
-rust-version = "1.85.0"
+rust-version = "1.88.0"
 edition = "2024"
 include = [
     "src/**",

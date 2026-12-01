@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 /// Vertex identifier.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct VertexId(usize);
@@ -7,6 +5,8 @@ pub struct VertexId(usize);
 /// Vertex.
 #[derive(Debug, Copy, Clone)]
 struct Vertex {
+    /// Unique identifier of the vertex.
+    id: VertexId,
     /// Number of incoming edges.
     incoming: usize,
 }
@@ -15,9 +15,9 @@ struct Vertex {
 #[derive(Debug, Copy, Clone)]
 struct Edge {
     /// Identifier of the starting vertex (source).
-    source_id: VertexId,
+    source: VertexId,
     /// Identifier of the ending vertex (sink).
-    sink_id: VertexId,
+    sink: VertexId,
 }
 
 /// Graph.
@@ -26,7 +26,7 @@ pub struct Graph {
     /// Last used vertex identifier.
     last_vertex_id: usize,
     /// Collection of vertices.
-    vertices: HashMap<VertexId, Vertex>,
+    vertices: Vec<Vertex>,
     /// Collection of edges.
     edges: Vec<Edge>,
 }
@@ -36,20 +36,17 @@ impl Graph {
     pub fn vertex(&mut self) -> VertexId {
         self.last_vertex_id = self.last_vertex_id.saturating_add(1);
         let id = VertexId(self.last_vertex_id);
-        self.vertices.insert(id, Vertex { incoming: 0 });
+        self.vertices.push(Vertex { id, incoming: 0 });
         id
     }
 
     /// Creates a directed edge between vertices.
     pub fn edge(&mut self, source: VertexId, sink: VertexId) {
-        if self.vertices.contains_key(&source) && self.vertices.contains_key(&sink) {
-            self.vertices
-                .entry(sink)
-                .and_modify(|vertex| vertex.incoming += 1);
-            self.edges.push(Edge {
-                source_id: source,
-                sink_id: sink,
-            });
+        if self.vertices.iter().any(|v| v.id == source)
+            && let Some(v) = self.vertices.iter_mut().find(|v| v.id == sink)
+        {
+            v.incoming += 1;
+            self.edges.push(Edge { source, sink });
         }
     }
 
@@ -64,33 +61,39 @@ impl Graph {
     #[must_use]
     pub fn cycles(self) -> Vec<VertexId> {
         let (_, remaining) = self.search();
-        remaining.keys().copied().collect()
+        remaining.iter().map(|v| v.id).collect()
     }
 
     /// Returns topologically sorted vertices.
     #[must_use]
     pub fn sort(self) -> Vec<VertexId> {
         let (sorted, remaining) = self.search();
-        if remaining.is_empty() { sorted } else { vec![] }
+        if remaining.is_empty() {
+            sorted.iter().map(|v| v.id).collect()
+        } else {
+            vec![]
+        }
     }
 
     /// Searches for cycles using Kahn's algorithm.
-    fn search(self) -> (Vec<VertexId>, HashMap<VertexId, Vertex>) {
+    fn search(self) -> (Vec<Vertex>, Vec<Vertex>) {
         let mut sorted = vec![];
         let mut starting;
         let mut remaining = self.vertices;
         loop {
-            (starting, remaining) = remaining.into_iter().partition(|(_, v)| v.incoming == 0);
+            (starting, remaining) = remaining.iter().partition(|v| v.incoming == 0);
             if starting.is_empty() {
                 break;
             }
-            for start_id in starting.keys() {
-                for edge in self.edges.iter().filter(|e| e.source_id == *start_id) {
-                    remaining
-                        .entry(edge.sink_id)
-                        .and_modify(|v| v.incoming -= 1);
+            for vertex in starting {
+                for edge in self.edges.iter().filter(|e| e.source == vertex.id) {
+                    for v in &mut remaining {
+                        if v.id == edge.sink {
+                            v.incoming -= 1;
+                        }
+                    }
                 }
-                sorted.push(*start_id);
+                sorted.push(vertex);
             }
         }
         (sorted, remaining)

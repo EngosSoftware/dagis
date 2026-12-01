@@ -62,7 +62,7 @@ fn _0006() {
 }
 
 #[test]
-fn _0007() {
+fn _0008() {
     // When: graph has three vertices with parallel edges
     // Then: is acyclic
     let mut g = Graph::default();
@@ -75,7 +75,7 @@ fn _0007() {
 }
 
 #[test]
-fn _0008() {
+fn _0009() {
     // When: graph has three vertices and three edges that still are not a cycle
     // Then: is acyclic
     let mut g = Graph::default();
@@ -89,7 +89,7 @@ fn _0008() {
 }
 
 #[test]
-fn _0009() {
+fn _0010() {
     // When: graph has multiple vertices and multiple edges with cycle
     // Then: is not acyclic
     let mut g = Graph::default();
@@ -105,7 +105,7 @@ fn _0009() {
 }
 
 #[test]
-fn _0010() {
+fn _0011() {
     // When: adding edge with non-existing vertex id has no effect
     // Then: is acyclic
     let mut g1 = Graph::default();

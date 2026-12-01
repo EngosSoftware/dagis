@@ -21,7 +21,10 @@ fn _0003() {
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
-    assert_eq!(vec![v1, v2, v3], g.sort());
+    let vertices = g.sort();
+    assert!(vertices.contains(&v1));
+    assert!(vertices.contains(&v2));
+    assert!(vertices.contains(&v3));
 }
 
 #[test]
@@ -59,7 +62,10 @@ fn _0007() {
     let v3 = g.vertex();
     g.edge(v1, v2);
     g.edge(v1, v3);
-    assert_eq!(vec![v1, v2, v3], g.sort());
+    let vertices = g.sort();
+    assert_eq!(v1, vertices[0]);
+    assert!(vertices.contains(&v2));
+    assert!(vertices.contains(&v3));
 }
 
 #[test]

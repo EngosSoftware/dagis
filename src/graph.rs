@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 /// Vertex identifier.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -26,7 +26,7 @@ pub struct Graph {
     /// Last used vertex identifier.
     last_id: usize,
     /// Collection of vertices.
-    vertices: BTreeMap<VertexId, Vertex>,
+    vertices: HashMap<VertexId, Vertex>,
     /// Collection of edges.
     edges: Vec<Edge>,
 }
@@ -66,7 +66,7 @@ impl Graph {
     }
 
     /// Searches for cycles using Kahn's algorithm.
-    fn search(self) -> (Vec<VertexId>, BTreeMap<VertexId, Vertex>) {
+    fn search(self) -> (Vec<VertexId>, HashMap<VertexId, Vertex>) {
         let mut sorted = vec![];
         let mut starting;
         let mut remaining = self.vertices;

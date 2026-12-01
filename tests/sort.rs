@@ -1,0 +1,89 @@
+use dagis::{Graph, VertexId};
+
+const EMPTY: Vec<VertexId> = vec![];
+
+#[test]
+fn _0001() {
+    let g = Graph::default();
+    assert_eq!(EMPTY, g.sort());
+}
+
+#[test]
+fn _0002() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    assert_eq!(vec![v1], g.sort());
+}
+
+#[test]
+fn _0003() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    assert_eq!(vec![v1, v2, v3], g.sort());
+}
+
+#[test]
+fn _0004() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    g.add_edge(v1, v1);
+    assert_eq!(EMPTY, g.sort());
+}
+
+#[test]
+fn _0005() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    g.add_edge(v1, v2);
+    assert_eq!(vec![v1, v2], g.sort());
+}
+
+#[test]
+fn _0006() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v1);
+    assert_eq!(EMPTY, g.sort());
+}
+
+#[test]
+fn _0007() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v1, v3);
+    assert_eq!(vec![v1, v2, v3], g.sort());
+}
+
+#[test]
+fn _0008() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v1, v3);
+    assert_eq!(vec![v1, v2, v3], g.sort());
+}
+
+#[test]
+fn _0009() {
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    let v4 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v3, v1);
+    g.add_edge(v3, v4);
+    assert_eq!(EMPTY, g.sort());
+}

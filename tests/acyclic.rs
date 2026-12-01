@@ -1,0 +1,120 @@
+use dagis::Graph;
+
+#[test]
+fn _0001() {
+    // When: graph has no vertices
+    // Then: is acyclic
+    let g = Graph::default();
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0002() {
+    // When: graph has one vertex without edges
+    // Then: is acyclic
+    let mut g = Graph::default();
+    _ = g.add_vertex();
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0003() {
+    // When: graph has multiple vertices without edges,
+    // Then: is acyclic
+    let mut g = Graph::default();
+    _ = g.add_vertex();
+    _ = g.add_vertex();
+    _ = g.add_vertex();
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0004() {
+    // When: graph has one vertex and one looping edge,
+    // Then: is not acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    g.add_edge(v1, v1);
+    assert!(!g.acyclic());
+}
+
+#[test]
+fn _0005() {
+    // When: graph has two vertices with one connecting edge
+    // Then: is acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    g.add_edge(v1, v2);
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0006() {
+    // When: graph has two vertices with two connecting edges
+    // Then: is not acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v1);
+    assert!(!g.acyclic());
+}
+
+#[test]
+fn _0007() {
+    // When: graph has three vertices with parallel edges
+    // Then: is acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v1, v3);
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0008() {
+    // When: graph has three vertices and three edges that still are not a cycle
+    // Then: is acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v1, v3);
+    assert!(g.acyclic());
+}
+
+#[test]
+fn _0009() {
+    // When: graph has multiple vertices and multiple edges with cycle
+    // Then: is not acyclic
+    let mut g = Graph::default();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    let v4 = g.add_vertex();
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v3, v1);
+    g.add_edge(v3, v4);
+    assert!(!g.acyclic());
+}
+
+#[test]
+fn _0010() {
+    // When: adding edge with non-existing vertex id has no effect
+    // Then: is acyclic
+    let mut g1 = Graph::default();
+    let mut g2 = Graph::default();
+    let v1_1 = g1.add_vertex();
+    let v2_1 = g2.add_vertex();
+    let v2_2 = g2.add_vertex();
+    g1.add_edge(v1_1, v2_2);
+    g2.add_edge(v2_1, v2_2);
+    assert!(g1.acyclic());
+    assert!(g2.acyclic());
+}

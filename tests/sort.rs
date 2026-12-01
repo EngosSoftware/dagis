@@ -11,79 +11,79 @@ fn _0001() {
 #[test]
 fn _0002() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
+    let v1 = g.vertex();
     assert_eq!(vec![v1], g.sort());
 }
 
 #[test]
 fn _0003() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    let v3 = g.add_vertex();
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    let v3 = g.vertex();
     assert_eq!(vec![v1, v2, v3], g.sort());
 }
 
 #[test]
 fn _0004() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    g.add_edge(v1, v1);
+    let v1 = g.vertex();
+    g.edge(v1, v1);
     assert_eq!(EMPTY, g.sort());
 }
 
 #[test]
 fn _0005() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    g.add_edge(v1, v2);
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    g.edge(v1, v2);
     assert_eq!(vec![v1, v2], g.sort());
 }
 
 #[test]
 fn _0006() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    g.add_edge(v1, v2);
-    g.add_edge(v2, v1);
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    g.edge(v1, v2);
+    g.edge(v2, v1);
     assert_eq!(EMPTY, g.sort());
 }
 
 #[test]
 fn _0007() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    let v3 = g.add_vertex();
-    g.add_edge(v1, v2);
-    g.add_edge(v1, v3);
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    let v3 = g.vertex();
+    g.edge(v1, v2);
+    g.edge(v1, v3);
     assert_eq!(vec![v1, v2, v3], g.sort());
 }
 
 #[test]
 fn _0008() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    let v3 = g.add_vertex();
-    g.add_edge(v1, v2);
-    g.add_edge(v2, v3);
-    g.add_edge(v1, v3);
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    let v3 = g.vertex();
+    g.edge(v1, v2);
+    g.edge(v2, v3);
+    g.edge(v1, v3);
     assert_eq!(vec![v1, v2, v3], g.sort());
 }
 
 #[test]
 fn _0009() {
     let mut g = Graph::default();
-    let v1 = g.add_vertex();
-    let v2 = g.add_vertex();
-    let v3 = g.add_vertex();
-    let v4 = g.add_vertex();
-    g.add_edge(v1, v2);
-    g.add_edge(v2, v3);
-    g.add_edge(v3, v1);
-    g.add_edge(v3, v4);
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    let v3 = g.vertex();
+    let v4 = g.vertex();
+    g.edge(v1, v2);
+    g.edge(v2, v3);
+    g.edge(v3, v1);
+    g.edge(v3, v4);
     assert_eq!(EMPTY, g.sort());
 }

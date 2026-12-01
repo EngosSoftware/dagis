@@ -33,7 +33,7 @@ pub struct Graph {
 
 impl Graph {
     /// Creates a vertex.
-    pub fn add_vertex(&mut self) -> VertexId {
+    pub fn vertex(&mut self) -> VertexId {
         self.last_id = self.last_id.saturating_add(1);
         let id = VertexId(self.last_id);
         self.vertices.insert(id, Vertex::default());
@@ -41,7 +41,7 @@ impl Graph {
     }
 
     /// Creates an edge between vertices.
-    pub fn add_edge(&mut self, start: VertexId, end: VertexId) {
+    pub fn edge(&mut self, start: VertexId, end: VertexId) {
         if self.vertices.contains_key(&start) && self.vertices.contains_key(&end) {
             self.vertices
                 .entry(end)

@@ -40,15 +40,15 @@ impl Graph {
         id
     }
 
-    /// Creates an edge between vertices.
-    pub fn edge(&mut self, start: VertexId, end: VertexId) {
-        if self.vertices.contains_key(&start) && self.vertices.contains_key(&end) {
+    /// Creates a directed edge between vertices.
+    pub fn edge(&mut self, source: VertexId, sink: VertexId) {
+        if self.vertices.contains_key(&source) && self.vertices.contains_key(&sink) {
             self.vertices
-                .entry(end)
+                .entry(sink)
                 .and_modify(|vertex| vertex.incoming += 1);
             self.edges.push(Edge {
-                source_id: start,
-                sink_id: end,
+                source_id: source,
+                sink_id: sink,
             });
         }
     }
@@ -56,16 +56,17 @@ impl Graph {
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn acyclic(self) -> bool {
-        self.process().1.is_empty()
+        self.search().1.is_empty()
     }
 
     /// Returns topologically sorted vertices.
     #[must_use]
     pub fn sort(self) -> Vec<VertexId> {
-        self.process().0
+        self.search().0
     }
 
-    fn process(self) -> (Vec<VertexId>, BTreeMap<VertexId, Vertex>) {
+    /// Searches for cycles using Kahn's algorithm.
+    fn search(self) -> (Vec<VertexId>, BTreeMap<VertexId, Vertex>) {
         let mut sorted = vec![];
         let mut starting;
         let mut remaining = self.vertices;

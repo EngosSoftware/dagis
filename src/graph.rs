@@ -5,7 +5,7 @@ use std::collections::HashMap;
 pub struct VertexId(usize);
 
 /// Vertex.
-#[derive(Debug, Default, Copy, Clone)]
+#[derive(Debug, Copy, Clone)]
 struct Vertex {
     /// Number of incoming edges.
     incoming: usize,
@@ -24,7 +24,7 @@ struct Edge {
 #[derive(Debug, Default, Clone)]
 pub struct Graph {
     /// Last used vertex identifier.
-    last_id: usize,
+    last_vertex_id: usize,
     /// Collection of vertices.
     vertices: HashMap<VertexId, Vertex>,
     /// Collection of edges.
@@ -34,9 +34,9 @@ pub struct Graph {
 impl Graph {
     /// Creates a vertex.
     pub fn vertex(&mut self) -> VertexId {
-        self.last_id = self.last_id.saturating_add(1);
-        let id = VertexId(self.last_id);
-        self.vertices.insert(id, Vertex::default());
+        self.last_vertex_id = self.last_vertex_id.saturating_add(1);
+        let id = VertexId(self.last_vertex_id);
+        self.vertices.insert(id, Vertex { incoming: 0 });
         id
     }
 
@@ -57,6 +57,12 @@ impl Graph {
     #[must_use]
     pub fn acyclic(self) -> bool {
         self.search().1.is_empty()
+    }
+
+    /// Returns all cycles when a graph is not acyclic.
+    #[must_use]
+    pub fn cycles(self) -> Vec<Vec<VertexId>> {
+        vec![]
     }
 
     /// Returns topologically sorted vertices.

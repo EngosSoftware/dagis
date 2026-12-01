@@ -11,5 +11,6 @@ fn _0006() {
     g.edge(v2, v3);
     g.edge(v3, v1);
     g.edge(v2, v4);
-    _ = g.cycles();
+    let a = g.cycles();
+    println!("{a:?}");
 }

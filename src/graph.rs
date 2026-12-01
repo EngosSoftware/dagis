@@ -62,8 +62,9 @@ impl Graph {
 
     /// Returns all cycles when a graph is not acyclic.
     #[must_use]
-    pub fn cycles(self) -> Vec<Vec<VertexId>> {
-        vec![]
+    pub fn cycles(self) -> Vec<VertexId> {
+        let (_, remaining) = self.search();
+        remaining.keys().copied().collect()
     }
 
     /// Returns topologically sorted vertices.

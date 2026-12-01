@@ -8,7 +8,7 @@ pub struct VertexId(usize);
 #[derive(Debug, Default, Copy, Clone)]
 struct Vertex {
     /// Number of incoming edges.
-    in_degree: usize,
+    incoming: usize,
 }
 
 /// Edge.
@@ -43,40 +43,43 @@ impl Graph {
         if self.vertices.contains_key(&start) && self.vertices.contains_key(&end) {
             self.vertices
                 .entry(end)
-                .and_modify(|vertex| vertex.in_degree += 1);
+                .and_modify(|vertex| vertex.incoming += 1);
             self.edges.push(Edge { start, end });
         }
     }
 
     #[must_use]
     pub fn acyclic(self) -> bool {
-        let mut zero: HashMap<VertexId, Vertex>;
-        let mut non_zero: HashMap<VertexId, Vertex>;
-        (zero, non_zero) = self
-            .vertices
-            .into_iter()
-            .partition(|(_, vertex)| vertex.in_degree == 0);
-        while !zero.is_empty() {
-            for a in zero.keys() {
-                for e in &self.edges {
-                    if e.start == *a {
-                        non_zero
-                            .entry(e.end)
-                            .and_modify(|vertex| vertex.in_degree -= 1);
+        let mut starting;
+        let mut remaining = self.vertices;
+        loop {
+            (starting, remaining) = remaining.into_iter().partition(|(_, v)| v.incoming == 0);
+            if starting.is_empty() {
+                break;
+            } else {
+                for a in starting.keys() {
+                    for e in &self.edges {
+                        if e.start == *a {
+                            remaining.entry(e.end).and_modify(|v| v.incoming -= 1);
+                        }
                     }
                 }
             }
-            (zero, non_zero) = non_zero
-                .into_iter()
-                .partition(|(_, vertex)| vertex.in_degree == 0);
         }
-        non_zero.is_empty()
+        remaining.is_empty()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn _0001_a() {
+        let mut g = Graph::default();
+        _ = g.add_vertex();
+        assert!(g.acyclic());
+    }
 
     #[test]
     fn _0001() {
@@ -103,5 +106,29 @@ mod tests {
         g.add_edge(v1, v2);
         g.add_edge(v2, v1);
         assert!(!g.acyclic());
+    }
+
+    #[test]
+    fn _0004() {
+        let mut g = Graph::default();
+        let v1 = g.add_vertex();
+        let v2 = g.add_vertex();
+        let v3 = g.add_vertex();
+        g.add_edge(v1, v2);
+        g.add_edge(v1, v3);
+        assert!(g.acyclic());
+    }
+
+    #[test]
+    fn _0005() {
+        let mut g1 = Graph::default();
+        let mut g2 = Graph::default();
+        let v1_1 = g1.add_vertex();
+        let v2_1 = g2.add_vertex();
+        let v2_2 = g2.add_vertex();
+        g1.add_edge(v1_1, v2_2);
+        g2.add_edge(v2_1, v2_2);
+        assert!(g1.acyclic());
+        assert!(g2.acyclic());
     }
 }

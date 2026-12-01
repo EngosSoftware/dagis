@@ -56,7 +56,8 @@ impl Graph {
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn acyclic(self) -> bool {
-        self.search().1.is_empty()
+        let (_, remaining) = self.search();
+        remaining.is_empty()
     }
 
     /// Returns all cycles when a graph is not acyclic.
@@ -68,7 +69,8 @@ impl Graph {
     /// Returns topologically sorted vertices.
     #[must_use]
     pub fn sort(self) -> Vec<VertexId> {
-        self.search().0
+        let (sorted, remaining) = self.search();
+        if remaining.is_empty() { sorted } else { vec![] }
     }
 
     /// Searches for cycles using Kahn's algorithm.

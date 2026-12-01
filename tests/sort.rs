@@ -60,6 +60,19 @@ fn _0007() {
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
+    let v4 = g.vertex();
+    g.edge(v1, v2);
+    g.edge(v2, v1);
+    g.edge(v3, v4);
+    assert_eq!(EMPTY, g.sort());
+}
+
+#[test]
+fn _0008() {
+    let mut g = Graph::default();
+    let v1 = g.vertex();
+    let v2 = g.vertex();
+    let v3 = g.vertex();
     g.edge(v1, v2);
     g.edge(v1, v3);
     let vertices = g.sort();
@@ -69,7 +82,7 @@ fn _0007() {
 }
 
 #[test]
-fn _0008() {
+fn _0009() {
     let mut g = Graph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
@@ -81,7 +94,7 @@ fn _0008() {
 }
 
 #[test]
-fn _0009() {
+fn _0010() {
     let mut g = Graph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();

@@ -27,13 +27,23 @@ impl<T> Payload<T> {
         self.graph.acyclic()
     }
 
+    /// Returns the first found cycle.
+    #[must_use]
+    pub fn cycle(mut self) -> Vec<T> {
+        self.graph
+            .cycle()
+            .iter()
+            .filter_map(|id| self.payloads.remove(id))
+            .collect()
+    }
+
     /// Returns topologically sorted payloads of vertices.
     #[must_use]
     pub fn sort(mut self) -> Vec<T> {
         self.graph
             .sort()
             .iter()
-            .filter_map(|a| self.payloads.remove(a))
+            .filter_map(|id| self.payloads.remove(id))
             .collect()
     }
 }

@@ -1,3 +1,12 @@
+use std::collections::HashMap;
+
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+enum Color {
+    White,
+    Gray,
+    Black,
+}
+
 /// Vertex identifier.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct VertexId(usize);
@@ -53,21 +62,50 @@ impl Graph {
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn acyclic(self) -> bool {
-        let (_, remaining) = self.search();
+        let (_, remaining, _) = self.search();
         remaining.is_empty()
     }
 
-    /// Returns all cycles when a graph is not acyclic.
+    /// Returns the first found cycle.
+    ///
+    /// # Panics
+    ///
+    /// This function does not panic, as all unwraps are safe.
     #[must_use]
-    pub fn cycles(self) -> Vec<VertexId> {
-        let (_, remaining) = self.search();
-        remaining.iter().map(|v| v.id).collect()
+    pub fn cycle(self) -> Vec<VertexId> {
+        let mut vertices: HashMap<VertexId, Color> =
+            self.vertices.iter().map(|v| (v.id, Color::White)).collect();
+        let (_, remaining, edges) = self.search();
+        let Some(mut id) = remaining.first().map(|v| v.id) else {
+            return vec![];
+        };
+        vertices.entry(id).and_modify(|c| *c = Color::Gray);
+        let mut cycle = vec![];
+        let mut found = false;
+        while !found {
+            let pred_id = edges
+                .iter()
+                .find(|e| e.sink == id)
+                .map(|e| e.source)
+                .unwrap();
+            vertices.entry(pred_id).and_modify(|c| match c {
+                Color::White => *c = Color::Gray,
+                Color::Gray => {
+                    cycle.push(pred_id);
+                    *c = Color::Black;
+                }
+                Color::Black => found = true,
+            });
+            id = pred_id;
+        }
+        cycle.reverse();
+        cycle
     }
 
     /// Returns topologically sorted vertices.
     #[must_use]
     pub fn sort(self) -> Vec<VertexId> {
-        let (sorted, remaining) = self.search();
+        let (sorted, remaining, _) = self.search();
         if remaining.is_empty() {
             sorted.iter().map(|v| v.id).collect()
         } else {
@@ -76,7 +114,7 @@ impl Graph {
     }
 
     /// Searches for cycles using Kahn's algorithm.
-    fn search(self) -> (Vec<Vertex>, Vec<Vertex>) {
+    fn search(self) -> (Vec<Vertex>, Vec<Vertex>, Vec<Edge>) {
         let mut sorted = vec![];
         let mut starting;
         let mut remaining = self.vertices;
@@ -96,6 +134,6 @@ impl Graph {
                 sorted.push(vertex);
             }
         }
-        (sorted, remaining)
+        (sorted, remaining, self.edges)
     }
 }

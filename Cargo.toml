@@ -2,7 +2,7 @@
 name = "dagis"
 version = "0.1.0"
 authors = ["Dariusz Depta <depta@engos.de>"]
-description = "Directed acyclic graph checker"
+description = "A fast directed acyclic graph (DAG) checker"
 documentation = "https://docs.rs/dagis"
 repository = "https://github.com/EngosSoftware/dagis.git"
 keywords = ["directed", "acyclic", "graph", "checker", "fast"]

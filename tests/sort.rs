@@ -1,23 +1,23 @@
-use dagis::{Graph, VertexId};
+use dagis::DiGraph;
 
-const EMPTY: Vec<VertexId> = vec![];
+const EMPTY: Vec<usize> = vec![];
 
 #[test]
 fn _0001() {
-    let g = Graph::default();
+    let g = DiGraph::default();
     assert_eq!(EMPTY, g.sort());
 }
 
 #[test]
 fn _0002() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     assert_eq!(vec![v1], g.sort());
 }
 
 #[test]
 fn _0003() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
@@ -29,7 +29,7 @@ fn _0003() {
 
 #[test]
 fn _0004() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     g.edge(v1, v1);
     assert_eq!(EMPTY, g.sort());
@@ -37,7 +37,7 @@ fn _0004() {
 
 #[test]
 fn _0005() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     g.edge(v1, v2);
@@ -46,7 +46,7 @@ fn _0005() {
 
 #[test]
 fn _0006() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     g.edge(v1, v2);
@@ -56,7 +56,7 @@ fn _0006() {
 
 #[test]
 fn _0007() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
@@ -69,7 +69,7 @@ fn _0007() {
 
 #[test]
 fn _0008() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
@@ -83,7 +83,7 @@ fn _0008() {
 
 #[test]
 fn _0009() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
@@ -95,7 +95,7 @@ fn _0009() {
 
 #[test]
 fn _0010() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();

@@ -1,78 +1,89 @@
-use dagis::{Graph, VertexId};
+use dagis::DiGraph;
 
-const EMPTY: Vec<VertexId> = vec![];
+const EMPTY: Vec<usize> = vec![];
 
 #[test]
 fn _0001() {
-    let mut g = Graph::default();
+    // When: graph without edges
+    //   ╭─╮   ╭─╮
+    //   │0│   │1│
+    //   ╰─╯   ╰─╯
+    // Then: no cycles
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
     let v1 = g.vertex();
-    let v2 = g.vertex();
-    g.edge(v1, v2);
+    g.edge(v0, v1);
     assert_eq!(EMPTY, g.cycle());
 }
 
 #[test]
 fn _0002() {
-    let mut g = Graph::default();
-    let v1 = g.vertex();
-    g.edge(v1, v1);
-    assert_eq!(vec![v1], g.cycle());
+    // When: graph with one loop
+    // ╭───────╮
+    // │  ╭─╮  │
+    // ╰─>│0├──╯
+    //    ╰─╯
+    // Then: single vertex is a cycle
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
+    g.edge(v0, v0);
+    assert_eq!(vec![v0], g.cycle());
 }
 
 #[test]
 fn _0003() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
     let v1 = g.vertex();
-    let v2 = g.vertex();
-    g.edge(v1, v2);
-    g.edge(v2, v1);
-    assert_eq!(vec![v2, v1], g.cycle());
+    g.edge(v0, v1);
+    g.edge(v1, v0);
+    assert_eq!(vec![v1, v0], g.cycle());
 }
 
 #[test]
 fn _0004() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
-    let v4 = g.vertex();
-    g.edge(v1, v2);
-    g.edge(v2, v1);
-    g.edge(v3, v4);
-    g.edge(v4, v3);
+    g.edge(v0, v1);
+    g.edge(v1, v0);
     g.edge(v2, v3);
-    assert_eq!(vec![v2, v1], g.cycle());
+    g.edge(v3, v2);
+    g.edge(v1, v2);
+    assert_eq!(vec![v1, v0], g.cycle());
 }
 
 #[test]
 fn _0005() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
     let v4 = g.vertex();
     let v5 = g.vertex();
-    let v6 = g.vertex();
+    g.edge(v1, v0);
     g.edge(v2, v1);
+    g.edge(v1, v3);
     g.edge(v3, v2);
-    g.edge(v2, v4);
-    g.edge(v4, v3);
-    g.edge(v5, v1);
-    g.edge(v1, v6);
-    g.edge(v6, v5);
-    assert_eq!(vec![v4, v3, v2], g.cycle());
+    g.edge(v4, v0);
+    g.edge(v0, v5);
+    g.edge(v5, v4);
+    assert_eq!(vec![v3, v2, v1], g.cycle());
 }
 
 #[test]
 fn _0006() {
-    let mut g = Graph::default();
+    let mut g = DiGraph::default();
+    let v0 = g.vertex();
     let v1 = g.vertex();
     let v2 = g.vertex();
     let v3 = g.vertex();
-    let v4 = g.vertex();
+    g.edge(v1, v0);
     g.edge(v2, v1);
+    g.edge(v1, v3);
     g.edge(v3, v2);
-    g.edge(v2, v4);
-    g.edge(v4, v3);
-    assert_eq!(vec![v4, v3, v2], g.cycle());
+    assert_eq!(vec![v3, v2, v1], g.cycle());
 }

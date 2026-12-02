@@ -2,11 +2,11 @@
 name = "dagis"
 version = "0.1.0"
 authors = ["Dariusz Depta <depta@engos.de>"]
-description = "Command-line arguments resolver"
-documentation = "https://docs.rs/clars"
-repository = "https://github.com/EngosSoftware/clars.git"
-keywords = ["command", "line", "arguments", "resolver"]
-categories = ["command-line-utilities"]
+description = "Directed acyclic graph checker"
+documentation = "https://docs.rs/dagis"
+repository = "https://github.com/EngosSoftware/dagis.git"
+keywords = ["directed", "acyclic", "graph", "checker", "fast"]
+categories = ["algorithms"]
 license = "MIT OR Apache-2.0"
 rust-version = "1.88.0"
 edition = "2024"

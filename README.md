@@ -9,14 +9,16 @@
 
 [crates-badge]: https://img.shields.io/crates/v/dagis.svg
 [crates-url]: https://crates.io/crates/dagis
-[build-badge]: https://github.com/EngosSoftware/clars/actions/workflows/build.yml/badge.svg
+[build-badge]: https://github.com/EngosSoftware/dagis/actions/workflows/build.yml/badge.svg
 [docs-badge]: https://docs.rs/dagis/badge.svg
 [docs-url]: https://docs.rs/dagis
 [cov-badge]: https://img.shields.io/badge/coverage-100%25-21b577.svg
 [license-badge]: https://img.shields.io/badge/license-MIT_OR_Apache--2.0-9370DB.svg
 [human-badge]: https://img.shields.io/badge/made_by-HUMAN-F5DEB3.svg
 
-# ?
+# Is it a DAG?
+
+A fast directed acyclic graph (DAG) checker powered by Kahn's algorithm.
 
 ## License
 

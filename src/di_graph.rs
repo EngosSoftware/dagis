@@ -16,12 +16,8 @@ impl DiGraph {
     /// Creates a directed edge between vertices.
     pub fn edge(&mut self, source: usize, sink: usize) {
         if source < self.successors.len() && sink < self.predecessors.len() {
-            if let Err(index) = self.predecessors[sink].binary_search(&source) {
-                self.predecessors[sink].insert(index, source);
-            }
-            if let Err(index) = self.successors[source].binary_search(&sink) {
-                self.successors[source].insert(index, sink);
-            }
+            self.predecessors[sink].push(source);
+            self.successors[source].push(sink);
         }
     }
 

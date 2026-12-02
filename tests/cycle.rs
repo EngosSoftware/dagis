@@ -82,8 +82,12 @@ fn _0006() {
     let v2 = g.vertex();
     let v3 = g.vertex();
     g.edge(v1, v0);
+    g.edge(v1, v0);
+    g.edge(v2, v1);
     g.edge(v2, v1);
     g.edge(v1, v3);
+    g.edge(v1, v3);
+    g.edge(v3, v2);
     g.edge(v3, v2);
     assert_eq!(vec![v3, v2, v1], g.cycle());
 }

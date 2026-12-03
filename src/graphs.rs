@@ -47,10 +47,13 @@ impl<T> DiGraph<T> {
     }
 
     /// Creates a directed edge between vertices.
-    pub fn add_edge(&mut self, source: usize, sink: usize) {
+    pub fn add_edge(&mut self, source: usize, sink: usize) -> bool {
         if source < self.successors.len() && sink < self.predecessors.len() {
             self.predecessors[sink].push(source);
             self.successors[source].push(sink);
+            true
+        } else {
+            false
         }
     }
 

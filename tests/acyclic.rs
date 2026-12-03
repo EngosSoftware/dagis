@@ -106,15 +106,15 @@ fn _0009() {
 
 #[test]
 fn _0010() {
-    // When: adding edge with non-existing vertex id has no effect
+    // When: adding edge with non-existing vertex identifier has no effect
     // Then: is acyclic
     let mut g1 = DiGraph::default();
     let mut g2 = DiGraph::default();
     let v1_1 = g1.add_vertex();
     let v2_1 = g2.add_vertex();
     let v2_2 = g2.add_vertex();
-    g1.add_edge(v1_1, v2_2);
-    g2.add_edge(v2_1, v2_2);
+    assert!(!g1.add_edge(v1_1, v2_2));
+    assert!(g2.add_edge(v2_1, v2_2));
     assert!(g1.is_acyclic());
     assert!(g2.is_acyclic());
 }

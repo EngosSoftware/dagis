@@ -172,3 +172,12 @@ fn _0014() {
     let cycle: Vec<u8> = g.labels(&g.cycle().unwrap()).map(|v| v.0).collect();
     assert_eq!(vec![3, 2, 1], cycle);
 }
+
+#[test]
+fn _0015() {
+    //
+    let mut g = DiGraph::<f64>::default();
+    let v0 = g.add_vertex(123.456);
+    let labels: Vec<f64> = g.labels(&[10, v0, 20, 30]).copied().collect();
+    assert_eq!(vec![123.456], labels);
+}

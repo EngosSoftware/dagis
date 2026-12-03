@@ -59,7 +59,7 @@ impl<T> DiGraph<T> {
 
     /// Returns iterator over labels for given vertices.
     pub fn labels(&self, vertices: &[usize]) -> impl Iterator<Item = &T> {
-        vertices.iter().map(|&i| &self.labels[i])
+        vertices.iter().filter_map(|&i| self.labels.get(i))
     }
 
     /// Returns `true` when a graph is acyclic.
@@ -90,7 +90,7 @@ impl<T> DiGraph<T> {
         }
     }
 
-    /// Builds a cycle starting from given vertex.
+    /// Builds a cycle starting from a given vertex.
     fn build(&self, mut id: usize, degree: &[usize]) -> Vec<usize> {
         let mut position: Vec<Option<usize>> = vec![None; degree.len()];
         position[id] = Some(0);

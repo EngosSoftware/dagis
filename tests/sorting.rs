@@ -42,7 +42,7 @@ fn _0005() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex();
     g.add_edge(v1, v1);
-    assert!(g.sort().is_err());
+    assert_eq!(vec![v1], g.sort().unwrap_err());
 }
 
 #[test]

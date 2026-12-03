@@ -71,11 +71,9 @@ impl<T> DiGraph<T> {
     /// Returns the first found cycle.
     #[allow(clippy::missing_panics_doc)]
     #[must_use]
-    pub fn cycle(&self) -> Vec<usize> {
+    pub fn cycle(&self) -> Option<Vec<usize>> {
         let degree = self.search().1;
-        let Some((mut id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) else {
-            return vec![];
-        };
+        let (mut id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
         let mut position: Vec<Option<usize>> = vec![None; degree.len()];
         position[id] = Some(0);
         let mut cycle = vec![id];
@@ -95,7 +93,7 @@ impl<T> DiGraph<T> {
         }
         cycle.drain(..position[predecessor].unwrap());
         cycle.reverse();
-        cycle
+        Some(cycle)
     }
 
     /// Returns topologically sorted vertices.

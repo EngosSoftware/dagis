@@ -16,7 +16,7 @@ fn _0002() {
 fn _0003() {
     let mut g = DiGraph::<u8>::default();
     _ = g.add_vertex(1);
-    assert_eq!(vec![&1], g.labels(g.sort()));
+    assert_eq!(vec![1], g.labels(&g.sort()).copied().collect::<Vec<u8>>());
 }
 
 #[test]
@@ -25,10 +25,10 @@ fn _0004() {
     _ = g.add_vertex(1);
     _ = g.add_vertex(2);
     _ = g.add_vertex(3);
-    let vertices: Vec<u8> = g.labels(g.sort()).into_iter().copied().collect();
-    assert!(vertices.contains(&1));
-    assert!(vertices.contains(&2));
-    assert!(vertices.contains(&3));
+    let labels: Vec<u8> = g.labels(&g.sort()).copied().collect();
+    assert!(labels.contains(&1));
+    assert!(labels.contains(&2));
+    assert!(labels.contains(&3));
 }
 
 #[test]
@@ -45,8 +45,8 @@ fn _0006() {
     let v1 = g.add_vertex(1);
     let v2 = g.add_vertex(2);
     g.add_edge(v1, v2);
-    let cycle: Vec<u8> = g.labels(g.sort()).into_iter().copied().collect();
-    assert_eq!(vec![1, 2], cycle);
+    let labels: Vec<u8> = g.labels(&g.sort()).copied().collect();
+    assert_eq!(vec![1, 2], labels);
 }
 
 #[test]
@@ -67,10 +67,10 @@ fn _0008() {
     let v3 = g.add_vertex(3);
     g.add_edge(v1, v2);
     g.add_edge(v1, v3);
-    let vertices: Vec<u8> = g.labels(g.sort()).into_iter().copied().collect();
-    assert_eq!(1, vertices[0]);
-    assert!(vertices.contains(&2));
-    assert!(vertices.contains(&3));
+    let labels: Vec<u8> = g.labels(&g.sort()).copied().collect();
+    assert_eq!(1, labels[0]);
+    assert!(labels.contains(&2));
+    assert!(labels.contains(&3));
 }
 
 #[test]
@@ -82,7 +82,10 @@ fn _0009() {
     g.add_edge(v1, v2);
     g.add_edge(v2, v3);
     g.add_edge(v1, v3);
-    assert_eq!(vec![1, 2, 3], g.labels_cloned(g.sort()));
+    assert_eq!(
+        vec![1, 2, 3],
+        g.labels(&g.sort()).copied().collect::<Vec<u8>>()
+    );
 }
 
 #[test]
@@ -94,7 +97,8 @@ fn _0010() {
     g.add_edge(v1, v2);
     g.add_edge(v2, v3);
     g.add_edge(v1, v3);
-    assert_eq!(vec!["A", "B", "C"], g.labels_copied(g.sort()));
+    let labels: Vec<&'static str> = g.labels(&g.sort()).copied().collect();
+    assert_eq!(vec!["A", "B", "C"], labels);
 }
 
 #[test]
@@ -108,7 +112,7 @@ fn _0011() {
     g.add_edge(v1, v3);
     assert_eq!(
         vec!["A".to_string(), "B".to_string(), "C".to_string()],
-        g.labels_cloned(g.sort())
+        g.labels(&g.sort()).cloned().collect::<Vec<String>>()
     );
 }
 
@@ -142,7 +146,8 @@ fn _0013() {
     g.add_edge(v4, v0);
     g.add_edge(v0, v5);
     g.add_edge(v5, v4);
-    assert_eq!(vec![0.3, 0.2, 0.1], g.labels_copied(g.cycle()));
+    let labels: Vec<f64> = g.labels(&g.cycle()).copied().collect();
+    assert_eq!(vec![0.3, 0.2, 0.1], labels);
 }
 
 #[test]
@@ -162,6 +167,6 @@ fn _0014() {
     g.add_edge(v4, v0);
     g.add_edge(v0, v5);
     g.add_edge(v5, v4);
-    let cycle: Vec<u8> = g.labels(g.cycle()).iter().map(|v| v.0).collect();
+    let cycle: Vec<u8> = g.labels(&g.cycle()).map(|v| v.0).collect();
     assert_eq!(vec![3, 2, 1], cycle);
 }

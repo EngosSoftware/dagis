@@ -15,6 +15,18 @@ fn _0002() {
 
 #[test]
 fn _0003() {
+    let mut g = DiGraph::new();
+    let v1 = g.add_vertex(());
+    let v2 = g.add_vertex(());
+    let v3 = g.add_vertex(());
+    let identifiers = g.sort();
+    assert_eq!(vec![v1, v2, v3], identifiers);
+    let labels = g.labels(&g.sort()).copied().collect::<Vec<()>>();
+    assert_eq!(vec![(), (), ()], labels);
+}
+
+#[test]
+fn _0004() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -26,7 +38,7 @@ fn _0003() {
 }
 
 #[test]
-fn _0004() {
+fn _0005() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     g.add_edge(v1, v1);
@@ -34,7 +46,7 @@ fn _0004() {
 }
 
 #[test]
-fn _0005() {
+fn _0006() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -43,7 +55,7 @@ fn _0005() {
 }
 
 #[test]
-fn _0006() {
+fn _0007() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -53,7 +65,7 @@ fn _0006() {
 }
 
 #[test]
-fn _0007() {
+fn _0008() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -66,7 +78,7 @@ fn _0007() {
 }
 
 #[test]
-fn _0008() {
+fn _0009() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -80,7 +92,7 @@ fn _0008() {
 }
 
 #[test]
-fn _0009() {
+fn _0010() {
     let mut g: DiGraph = DiGraph::default();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());
@@ -92,7 +104,7 @@ fn _0009() {
 }
 
 #[test]
-fn _0010() {
+fn _0011() {
     let mut g = DiGraph::<()>::new();
     let v1 = g.add_vertex(());
     let v2 = g.add_vertex(());

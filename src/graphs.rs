@@ -12,26 +12,6 @@ impl<T> Default for DiGraph<T> {
     }
 }
 
-impl<T: Copy> DiGraph<T> {
-    /// Returns copied labels for specified vertices.
-    #[must_use]
-    pub fn labels_copied(&self, vertices: impl AsRef<[usize]>) -> Vec<T> {
-        vertices.as_ref().iter().map(|&i| self.labels[i]).collect()
-    }
-}
-
-impl<T: Clone> DiGraph<T> {
-    /// Returns cloned labels for specified vertices.
-    #[must_use]
-    pub fn labels_cloned(&self, vertices: impl AsRef<[usize]>) -> Vec<T> {
-        vertices
-            .as_ref()
-            .iter()
-            .map(|&i| self.labels[i].clone())
-            .collect()
-    }
-}
-
 impl<T> DiGraph<T> {
     /// Creates an empty graph.
     #[must_use]
@@ -59,10 +39,9 @@ impl<T> DiGraph<T> {
         }
     }
 
-    /// Returns labels for specified vertices
-    #[must_use]
-    pub fn labels(&self, vertices: impl AsRef<[usize]>) -> Vec<&T> {
-        vertices.as_ref().iter().map(|&i| &self.labels[i]).collect()
+    /// Returns iterator over labels for given vertices.
+    pub fn labels(&self, vertices: &[usize]) -> impl Iterator<Item = &T> {
+        vertices.iter().map(|&i| &self.labels[i])
     }
 
     /// Returns `true` when a graph is acyclic.

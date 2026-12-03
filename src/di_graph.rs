@@ -22,14 +22,14 @@ impl DiGraph {
     }
 
     /// Creates a vertex.
-    pub fn vertex(&mut self) -> usize {
+    pub fn add_vertex(&mut self) -> usize {
         self.successors.push(Vec::new());
         self.predecessors.push(Vec::new());
         self.predecessors.len() - 1
     }
 
     /// Creates a directed edge between vertices.
-    pub fn edge(&mut self, source: usize, sink: usize) {
+    pub fn add_edge(&mut self, source: usize, sink: usize) {
         if source < self.successors.len() && sink < self.predecessors.len() {
             self.predecessors[sink].push(source);
             self.successors[source].push(sink);
@@ -38,18 +38,15 @@ impl DiGraph {
 
     /// Returns `true` when a graph is acyclic.
     #[must_use]
-    pub fn acyclic(&self) -> bool {
+    pub fn is_acyclic(&self) -> bool {
         let (_, degree) = self.search();
         degree.iter().all(|&d| d == 0)
     }
 
     /// Returns the first found cycle.
-    ///
-    /// # Panics
-    ///
-    /// This function does not panic, all unwraps are safe.
+    #[allow(clippy::missing_panics_doc)]
     #[must_use]
-    pub fn cycle(&self) -> Vec<usize> {
+    pub fn find_cycle(&self) -> Vec<usize> {
         let (_, degree) = self.search();
         let Some((mut id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) else {
             return vec![];
@@ -78,7 +75,7 @@ impl DiGraph {
 
     /// Returns topologically sorted vertices.
     #[must_use]
-    pub fn sort(&self) -> Vec<usize> {
+    pub fn topological_sort(&self) -> Vec<usize> {
         let (sorted, degree) = self.search();
         if degree.iter().all(|&d| d == 0) {
             sorted

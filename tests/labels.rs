@@ -1,4 +1,4 @@
-use dagis::{DiGraph, Vertex};
+use dagis::{AddVertex, DiGraph};
 
 #[test]
 fn _0001() {

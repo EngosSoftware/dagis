@@ -1,5 +1,5 @@
-/// A vertex trait.
-pub trait Vertex<T> {
+/// Vertex addition trait.
+pub trait AddVertex<T> {
     /// Adds a new vertex with label.
     fn add_vertex(&mut self, label: T) -> usize;
 }
@@ -18,7 +18,7 @@ impl<T> Default for DiGraph<T> {
     }
 }
 
-impl<T> Vertex<T> for DiGraph<T> {
+impl<T> AddVertex<T> for DiGraph<T> {
     /// Adds a new vertex with label.
     fn add_vertex(&mut self, label: T) -> usize {
         self.successors.push(Vec::new());
@@ -31,7 +31,7 @@ impl<T> Vertex<T> for DiGraph<T> {
 impl DiGraph<()> {
     /// Adds a new vertex.
     pub fn add_vertex(&mut self) -> usize {
-        Vertex::add_vertex(self, ())
+        AddVertex::add_vertex(self, ())
     }
 }
 
@@ -73,25 +73,25 @@ impl<T> DiGraph<T> {
     pub fn cycle(&self) -> Option<Vec<usize>> {
         let (_, degree) = self.analyze();
         let (id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
-        Some(self.find(id, &degree))
+        Some(self.build(id, &degree))
     }
 
     /// Returns topologically sorted vertices when the graph is acyclic.
     ///
     /// # Errors
     ///
-    /// When the graph is not acyclic, the first found cycle is returned.
+    /// When the graph is not acyclic, returns the first found cycle.
     pub fn sort(&self) -> Result<Vec<usize>, Vec<usize>> {
         let (sorted, degree) = self.analyze();
         if let Some((id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) {
-            Err(self.find(id, &degree))
+            Err(self.build(id, &degree))
         } else {
             Ok(sorted)
         }
     }
 
-    /// Searches for a cycle.
-    fn find(&self, mut id: usize, degree: &[usize]) -> Vec<usize> {
+    /// Builds a cycle starting from given vertex.
+    fn build(&self, mut id: usize, degree: &[usize]) -> Vec<usize> {
         let mut position: Vec<Option<usize>> = vec![None; degree.len()];
         position[id] = Some(0);
         let mut cycle = vec![id];

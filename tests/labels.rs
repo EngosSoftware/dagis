@@ -100,6 +100,7 @@ fn _0010() {
     g.add_edge(v1, v3);
     let labels: Vec<&'static str> = g.labels(&g.sort().unwrap()).copied().collect();
     assert_eq!(vec!["A", "B", "C"], labels);
+    assert_eq!(v2, g.vertex(&"B").unwrap());
 }
 
 #[test]
@@ -116,6 +117,7 @@ fn _0011() {
         vec!["A".to_string(), "B".to_string(), "C".to_string()],
         labels
     );
+    assert_eq!(v3, g.vertex(&"C".to_string()).unwrap());
 }
 
 #[test]

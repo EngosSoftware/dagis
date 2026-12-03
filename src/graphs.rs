@@ -39,6 +39,13 @@ impl DiGraph<()> {
     }
 }
 
+impl<T: PartialEq> DiGraph<T> {
+    /// Returns the identifier of a vertex having given label.
+    pub fn vertex(&self, label: &T) -> Option<VertexId> {
+        self.labels.iter().position(|l| l == label).map(VertexId)
+    }
+}
+
 impl<T> DiGraph<T> {
     /// Creates an empty graph.
     #[must_use]

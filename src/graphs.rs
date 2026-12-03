@@ -65,15 +65,33 @@ impl<T> DiGraph<T> {
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn is_acyclic(&self) -> bool {
-        self.search().1.iter().all(|&d| d == 0)
+        self.analyze().1.iter().all(|&d| d == 0)
     }
 
     /// Returns the first found cycle.
-    #[allow(clippy::missing_panics_doc)]
     #[must_use]
     pub fn cycle(&self) -> Option<Vec<usize>> {
-        let degree = self.search().1;
-        let (mut id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
+        let (_, degree) = self.analyze();
+        let (id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
+        Some(self.find(id, &degree))
+    }
+
+    /// Returns topologically sorted vertices when the graph is acyclic.
+    ///
+    /// # Errors
+    ///
+    /// When the graph is not acyclic, the first found cycle is returned.
+    pub fn sort(&self) -> Result<Vec<usize>, Vec<usize>> {
+        let (sorted, degree) = self.analyze();
+        if let Some((id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) {
+            Err(self.find(id, &degree))
+        } else {
+            Ok(sorted)
+        }
+    }
+
+    /// Searches for a cycle.
+    fn find(&self, mut id: usize, degree: &[usize]) -> Vec<usize> {
         let mut position: Vec<Option<usize>> = vec![None; degree.len()];
         position[id] = Some(0);
         let mut cycle = vec![id];
@@ -93,22 +111,11 @@ impl<T> DiGraph<T> {
         }
         cycle.drain(..position[predecessor].unwrap());
         cycle.reverse();
-        Some(cycle)
+        cycle
     }
 
-    /// Returns topologically sorted vertices.
-    #[must_use]
-    pub fn sort(&self) -> Vec<usize> {
-        let (sorted, degree) = self.search();
-        if degree.iter().all(|&d| d == 0) {
-            sorted
-        } else {
-            vec![]
-        }
-    }
-
-    /// Searches for cycles using Kahn's algorithm.
-    fn search(&self) -> (Vec<usize>, Vec<usize>) {
+    /// Analyzes the graph using Kahn's algorithm.
+    fn analyze(&self) -> (Vec<usize>, Vec<usize>) {
         let count = self.predecessors.len();
         let mut sorted: Vec<usize> = Vec::with_capacity(count);
         let mut starting = vec![];

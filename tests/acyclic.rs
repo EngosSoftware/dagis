@@ -130,9 +130,10 @@ fn _0011() {
     let v2 = g.add_vertex(V(1.3485));
     g.add_edge(v1, v2);
     g.add_edge(v1, v2);
+    let identifiers = g.sort().unwrap();
     assert!(g.is_acyclic());
     assert_eq!(
         vec![0.3847, 1.3485],
-        g.labels(&g.sort()).map(|v| v.0).collect::<Vec<f64>>()
+        g.labels(&identifiers).map(|v| v.0).collect::<Vec<f64>>()
     );
 }

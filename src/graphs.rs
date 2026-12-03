@@ -1,30 +1,57 @@
 /// Directed graph.
-#[derive(Debug, Clone)]
-pub struct DiGraph {
+#[derive(Debug)]
+pub struct DiGraph<T = ()> {
     successors: Vec<Vec<usize>>,
     predecessors: Vec<Vec<usize>>,
+    labels: Vec<T>,
 }
 
-impl Default for DiGraph {
+impl<T> Default for DiGraph<T> {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl DiGraph {
+impl<T: Copy> DiGraph<T> {
+    /// Returns copied labels for specified vertices.
+    #[must_use]
+    pub fn labels_copied(&self, vertices: impl AsRef<[usize]>) -> Vec<T> {
+        vertices
+            .as_ref()
+            .iter()
+            .map(|&i| self.labels[i].to_owned())
+            .collect()
+    }
+}
+
+impl<T: Clone> DiGraph<T> {
+    /// Returns cloned labels for specified vertices.
+    #[must_use]
+    pub fn labels_cloned(&self, vertices: impl AsRef<[usize]>) -> Vec<T> {
+        vertices
+            .as_ref()
+            .iter()
+            .map(|&i| self.labels[i].clone())
+            .collect()
+    }
+}
+
+impl<T> DiGraph<T> {
     /// Creates an empty graph.
     #[must_use]
     pub const fn new() -> Self {
         Self {
             successors: Vec::new(),
             predecessors: Vec::new(),
+            labels: Vec::new(),
         }
     }
 
     /// Creates a vertex.
-    pub fn add_vertex(&mut self) -> usize {
+    pub fn add_vertex(&mut self, label: T) -> usize {
         self.successors.push(Vec::new());
         self.predecessors.push(Vec::new());
+        self.labels.push(label);
         self.predecessors.len() - 1
     }
 
@@ -34,6 +61,12 @@ impl DiGraph {
             self.predecessors[sink].push(source);
             self.successors[source].push(sink);
         }
+    }
+
+    /// Returns labels for specified vertices
+    #[must_use]
+    pub fn labels(&self, vertices: impl AsRef<[usize]>) -> Vec<&T> {
+        vertices.as_ref().iter().map(|&i| &self.labels[i]).collect()
     }
 
     /// Returns `true` when a graph is acyclic.
@@ -46,7 +79,7 @@ impl DiGraph {
     /// Returns the first found cycle.
     #[allow(clippy::missing_panics_doc)]
     #[must_use]
-    pub fn find_cycle(&self) -> Vec<usize> {
+    pub fn cycle(&self) -> Vec<usize> {
         let (_, degree) = self.search();
         let Some((mut id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) else {
             return vec![];
@@ -75,7 +108,7 @@ impl DiGraph {
 
     /// Returns topologically sorted vertices.
     #[must_use]
-    pub fn topological_sort(&self) -> Vec<usize> {
+    pub fn sort(&self) -> Vec<usize> {
         let (sorted, degree) = self.search();
         if degree.iter().all(|&d| d == 0) {
             sorted

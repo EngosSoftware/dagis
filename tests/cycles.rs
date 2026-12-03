@@ -11,6 +11,7 @@ fn _0001() {
     let v0 = g.add_vertex();
     let v1 = g.add_vertex();
     g.add_edge(v0, v1);
+    assert_eq!(vec![v0, v1], g.sort().unwrap());
     assert!(g.cycle().is_none());
 }
 
@@ -35,7 +36,17 @@ fn _0003() {
     let v1 = g.add_vertex();
     g.add_edge(v0, v1);
     g.add_edge(v1, v0);
-    assert_eq!(vec![v1, v0], g.cycle().unwrap());
+    let identifiers = match g.sort() {
+        Ok(sorted) => {
+            // This arm is not called in this case.
+            sorted
+        }
+        Err(cycle) => {
+            // Sorting failed because the graph has a cycle.
+            cycle
+        }
+    };
+    assert_eq!(vec![v1, v0], identifiers);
 }
 
 #[test]

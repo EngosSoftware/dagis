@@ -3,30 +3,30 @@
 pub struct VertexId(usize);
 
 /// A graph vertex with associated label.
-pub trait LabeledVertex<T> {
+pub trait LabeledVertex<L> {
     /// Adds a vertex to the graph with the given label.
     ///
     /// Returns the identifier of the newly added vertex.
-    fn add_vertex(&mut self, label: T) -> VertexId;
+    fn add_vertex(&mut self, label: L) -> VertexId;
 }
 
 /// Directed graph.
 #[derive(Debug)]
-pub struct DiGraph<T = ()> {
+pub struct DiGraph<L = ()> {
     successors: Vec<Vec<usize>>,
     predecessors: Vec<Vec<usize>>,
-    labels: Vec<T>,
+    labels: Vec<L>,
 }
 
-impl<T> Default for DiGraph<T> {
+impl<L> Default for DiGraph<L> {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<T> LabeledVertex<T> for DiGraph<T> {
+impl<L> LabeledVertex<L> for DiGraph<L> {
     /// Adds a new vertex with label.
-    fn add_vertex(&mut self, label: T) -> VertexId {
+    fn add_vertex(&mut self, label: L) -> VertexId {
         self.successors.push(Vec::new());
         self.predecessors.push(Vec::new());
         self.labels.push(label);
@@ -41,40 +41,40 @@ impl DiGraph<()> {
     }
 }
 
-impl<T: PartialEq> DiGraph<T> {
+impl<L: PartialEq> DiGraph<L> {
     /// Returns the identifier of a vertex having given label.
-    pub fn vertex(&self, label: &T) -> Option<VertexId> {
+    pub fn vertex(&self, label: &L) -> Option<VertexId> {
         self.labels.iter().position(|l| l == label).map(VertexId)
     }
 }
 
-impl<T: Copy> DiGraph<T> {
-    /// A
+impl<L: Copy> DiGraph<L> {
+    /// Copies and returns all labels associated with the given vertices.
     #[must_use]
-    pub fn copied_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<T> {
+    pub fn copied_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<L> {
         vertices
             .as_ref()
             .iter()
-            .filter_map(|&i| self.labels.get(i.0))
+            .filter_map(|&id| self.labels.get(id.0))
             .copied()
             .collect()
     }
 }
 
-impl<T: Clone> DiGraph<T> {
-    /// A
+impl<L: Clone> DiGraph<L> {
+    /// Clones and returns all labels associated with the given vertices.
     #[must_use]
-    pub fn cloned_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<T> {
+    pub fn cloned_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<L> {
         vertices
             .as_ref()
             .iter()
-            .filter_map(|&i| self.labels.get(i.0))
+            .filter_map(|&id| self.labels.get(id.0))
             .cloned()
             .collect()
     }
 }
 
-impl<T> DiGraph<T> {
+impl<L> DiGraph<L> {
     /// Creates an empty graph.
     #[must_use]
     pub const fn new() -> Self {
@@ -97,21 +97,21 @@ impl<T> DiGraph<T> {
     }
 
     /// Returns iterator over labels for given vertices.
-    pub fn labels(&self, vertices: &[VertexId]) -> impl Iterator<Item = &T> {
-        vertices.iter().filter_map(|&i| self.labels.get(i.0))
+    pub fn labels(&self, vertices: &[VertexId]) -> impl Iterator<Item = &L> {
+        vertices.iter().filter_map(|&id| self.labels.get(id.0))
     }
 
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn is_acyclic(&self) -> bool {
-        self.analyze().1.iter().all(|&d| d == 0)
+        self.analyze().1.iter().all(|&deg| deg == 0)
     }
 
     /// Returns the first found cycle.
     #[must_use]
     pub fn cycle(&self) -> Option<Vec<VertexId>> {
         let (_, degree) = self.analyze();
-        let (id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
+        let id = degree.iter().position(|&deg| deg > 0)?;
         Some(self.build(id, &degree))
     }
 
@@ -122,11 +122,10 @@ impl<T> DiGraph<T> {
     /// When the graph is not acyclic, returns the first found cycle.
     pub fn sort(&self) -> Result<Vec<VertexId>, Vec<VertexId>> {
         let (sorted, degree) = self.analyze();
-        if let Some((id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) {
-            Err(self.build(id, &degree))
-        } else {
-            Ok(sorted)
-        }
+        degree
+            .iter()
+            .position(|&deg| deg > 0)
+            .map_or(Ok(sorted), |id| Err(self.build(id, &degree)))
     }
 
     /// Builds a cycle starting from a given vertex.

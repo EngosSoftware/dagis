@@ -2,9 +2,11 @@
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct VertexId(usize);
 
-/// Vertex addition trait.
-pub trait AddVertex<T> {
-    /// Adds a new vertex with label.
+/// A graph vertex with associated label.
+pub trait LabeledVertex<T> {
+    /// Adds a vertex to the graph with the given label.
+    ///
+    /// Returns the identifier of the newly added vertex.
     fn add_vertex(&mut self, label: T) -> VertexId;
 }
 
@@ -22,7 +24,7 @@ impl<T> Default for DiGraph<T> {
     }
 }
 
-impl<T> AddVertex<T> for DiGraph<T> {
+impl<T> LabeledVertex<T> for DiGraph<T> {
     /// Adds a new vertex with label.
     fn add_vertex(&mut self, label: T) -> VertexId {
         self.successors.push(Vec::new());
@@ -35,7 +37,7 @@ impl<T> AddVertex<T> for DiGraph<T> {
 impl DiGraph<()> {
     /// Adds a new vertex.
     pub fn add_vertex(&mut self) -> VertexId {
-        AddVertex::add_vertex(self, ())
+        LabeledVertex::add_vertex(self, ())
     }
 }
 
@@ -43,6 +45,32 @@ impl<T: PartialEq> DiGraph<T> {
     /// Returns the identifier of a vertex having given label.
     pub fn vertex(&self, label: &T) -> Option<VertexId> {
         self.labels.iter().position(|l| l == label).map(VertexId)
+    }
+}
+
+impl<T: Copy> DiGraph<T> {
+    /// A
+    #[must_use]
+    pub fn copied_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<T> {
+        vertices
+            .as_ref()
+            .iter()
+            .filter_map(|&i| self.labels.get(i.0))
+            .copied()
+            .collect()
+    }
+}
+
+impl<T: Clone> DiGraph<T> {
+    /// A
+    #[must_use]
+    pub fn cloned_labels(&self, vertices: impl AsRef<[VertexId]>) -> Vec<T> {
+        vertices
+            .as_ref()
+            .iter()
+            .filter_map(|&i| self.labels.get(i.0))
+            .cloned()
+            .collect()
     }
 }
 

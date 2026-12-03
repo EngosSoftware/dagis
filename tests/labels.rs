@@ -1,4 +1,4 @@
-use dagis::{AddVertex, DiGraph};
+use dagis::{DiGraph, LabeledVertex};
 
 #[test]
 fn _0001() {
@@ -112,7 +112,7 @@ fn _0011() {
     g.add_edge(v1, v2);
     g.add_edge(v2, v3);
     g.add_edge(v1, v3);
-    let labels: Vec<String> = g.labels(&g.sort().unwrap()).cloned().collect();
+    let labels: Vec<String> = g.cloned_labels(g.sort().unwrap());
     assert_eq!(
         vec!["A".to_string(), "B".to_string(), "C".to_string()],
         labels
@@ -185,9 +185,6 @@ fn _0015() {
     let v1_2 = g2.add_vertex(1.2);
     let v1_3 = g2.add_vertex(1.3);
     let v1_4 = g2.add_vertex(1.4);
-    let labels: Vec<f64> = g1
-        .labels(&[v1_1, v1_2, v0_1, v1_3, v1_4])
-        .copied()
-        .collect();
+    let labels: Vec<f64> = g1.copied_labels([v1_1, v1_2, v0_1, v1_3, v1_4]);
     assert_eq!(vec![0.1, 0.1], labels);
 }

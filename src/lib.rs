@@ -5,4 +5,4 @@
 
 mod graphs;
 
-pub use graphs::DiGraph;
+pub use graphs::{DiGraph, Vertex};

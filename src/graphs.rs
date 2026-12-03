@@ -1,3 +1,9 @@
+/// A vertex trait.
+pub trait Vertex<T> {
+    /// Adds a new vertex with label.
+    fn add_vertex(&mut self, label: T) -> usize;
+}
+
 /// Directed graph.
 #[derive(Debug)]
 pub struct DiGraph<T = ()> {
@@ -12,6 +18,23 @@ impl<T> Default for DiGraph<T> {
     }
 }
 
+impl<T> Vertex<T> for DiGraph<T> {
+    /// Adds a new vertex with label.
+    fn add_vertex(&mut self, label: T) -> usize {
+        self.successors.push(Vec::new());
+        self.predecessors.push(Vec::new());
+        self.labels.push(label);
+        self.predecessors.len() - 1
+    }
+}
+
+impl DiGraph<()> {
+    /// Adds a new vertex.
+    pub fn add_vertex(&mut self) -> usize {
+        Vertex::add_vertex(self, ())
+    }
+}
+
 impl<T> DiGraph<T> {
     /// Creates an empty graph.
     #[must_use]
@@ -21,14 +44,6 @@ impl<T> DiGraph<T> {
             predecessors: Vec::new(),
             labels: Vec::new(),
         }
-    }
-
-    /// Creates a vertex.
-    pub fn add_vertex(&mut self, label: T) -> usize {
-        self.successors.push(Vec::new());
-        self.predecessors.push(Vec::new());
-        self.labels.push(label);
-        self.predecessors.len() - 1
     }
 
     /// Creates a directed edge between vertices.

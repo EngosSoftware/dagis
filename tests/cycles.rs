@@ -8,8 +8,8 @@ fn _0001() {
     //   ╰─╯   ╰─╯
     // Then: no cycles
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
-    let v1 = g.add_vertex(());
+    let v0 = g.add_vertex();
+    let v1 = g.add_vertex();
     g.add_edge(v0, v1);
     assert!(g.cycle().is_empty());
 }
@@ -23,7 +23,7 @@ fn _0002() {
     //    ╰─╯
     // Then: single vertex is a cycle
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
+    let v0 = g.add_vertex();
     g.add_edge(v0, v0);
     assert_eq!(vec![v0], g.cycle());
 }
@@ -31,8 +31,8 @@ fn _0002() {
 #[test]
 fn _0003() {
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
-    let v1 = g.add_vertex(());
+    let v0 = g.add_vertex();
+    let v1 = g.add_vertex();
     g.add_edge(v0, v1);
     g.add_edge(v1, v0);
     assert_eq!(vec![v1, v0], g.cycle());
@@ -41,10 +41,10 @@ fn _0003() {
 #[test]
 fn _0004() {
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
-    let v1 = g.add_vertex(());
-    let v2 = g.add_vertex(());
-    let v3 = g.add_vertex(());
+    let v0 = g.add_vertex();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
     g.add_edge(v0, v1);
     g.add_edge(v1, v0);
     g.add_edge(v2, v3);
@@ -56,12 +56,12 @@ fn _0004() {
 #[test]
 fn _0005() {
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
-    let v1 = g.add_vertex(());
-    let v2 = g.add_vertex(());
-    let v3 = g.add_vertex(());
-    let v4 = g.add_vertex(());
-    let v5 = g.add_vertex(());
+    let v0 = g.add_vertex();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
+    let v4 = g.add_vertex();
+    let v5 = g.add_vertex();
     g.add_edge(v1, v0);
     g.add_edge(v2, v1);
     g.add_edge(v1, v3);
@@ -75,10 +75,10 @@ fn _0005() {
 #[test]
 fn _0006() {
     let mut g: DiGraph = DiGraph::default();
-    let v0 = g.add_vertex(());
-    let v1 = g.add_vertex(());
-    let v2 = g.add_vertex(());
-    let v3 = g.add_vertex(());
+    let v0 = g.add_vertex();
+    let v1 = g.add_vertex();
+    let v2 = g.add_vertex();
+    let v3 = g.add_vertex();
     g.add_edge(v1, v0);
     g.add_edge(v1, v0);
     g.add_edge(v2, v1);

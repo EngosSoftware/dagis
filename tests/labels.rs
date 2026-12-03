@@ -176,8 +176,16 @@ fn _0014() {
 #[test]
 fn _0015() {
     //
-    let mut g = DiGraph::<f64>::default();
-    let v0 = g.add_vertex(123.456);
-    let labels: Vec<f64> = g.labels(&[10, v0, 20, 30]).copied().collect();
-    assert_eq!(vec![123.456], labels);
+    let mut g1 = DiGraph::<f64>::new();
+    let v0_1 = g1.add_vertex(0.1);
+    let mut g2 = DiGraph::<f64>::new();
+    let v1_1 = g2.add_vertex(1.1);
+    let v1_2 = g2.add_vertex(1.2);
+    let v1_3 = g2.add_vertex(1.3);
+    let v1_4 = g2.add_vertex(1.4);
+    let labels: Vec<f64> = g1
+        .labels(&[v1_1, v1_2, v0_1, v1_3, v1_4])
+        .copied()
+        .collect();
+    assert_eq!(vec![0.1, 0.1], labels);
 }

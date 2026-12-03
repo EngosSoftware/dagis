@@ -1,7 +1,11 @@
+/// Vertex identifier.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct VertexId(usize);
+
 /// Vertex addition trait.
 pub trait AddVertex<T> {
     /// Adds a new vertex with label.
-    fn add_vertex(&mut self, label: T) -> usize;
+    fn add_vertex(&mut self, label: T) -> VertexId;
 }
 
 /// Directed graph.
@@ -20,17 +24,17 @@ impl<T> Default for DiGraph<T> {
 
 impl<T> AddVertex<T> for DiGraph<T> {
     /// Adds a new vertex with label.
-    fn add_vertex(&mut self, label: T) -> usize {
+    fn add_vertex(&mut self, label: T) -> VertexId {
         self.successors.push(Vec::new());
         self.predecessors.push(Vec::new());
         self.labels.push(label);
-        self.predecessors.len() - 1
+        VertexId(self.predecessors.len() - 1)
     }
 }
 
 impl DiGraph<()> {
     /// Adds a new vertex.
-    pub fn add_vertex(&mut self) -> usize {
+    pub fn add_vertex(&mut self) -> VertexId {
         AddVertex::add_vertex(self, ())
     }
 }
@@ -47,10 +51,10 @@ impl<T> DiGraph<T> {
     }
 
     /// Creates a directed edge between vertices.
-    pub fn add_edge(&mut self, source: usize, sink: usize) -> bool {
-        if source < self.successors.len() && sink < self.predecessors.len() {
-            self.predecessors[sink].push(source);
-            self.successors[source].push(sink);
+    pub fn add_edge(&mut self, source: VertexId, sink: VertexId) -> bool {
+        if source.0 < self.successors.len() && sink.0 < self.predecessors.len() {
+            self.predecessors[sink.0].push(source.0);
+            self.successors[source.0].push(sink.0);
             true
         } else {
             false
@@ -58,8 +62,8 @@ impl<T> DiGraph<T> {
     }
 
     /// Returns iterator over labels for given vertices.
-    pub fn labels(&self, vertices: &[usize]) -> impl Iterator<Item = &T> {
-        vertices.iter().filter_map(|&i| self.labels.get(i))
+    pub fn labels(&self, vertices: &[VertexId]) -> impl Iterator<Item = &T> {
+        vertices.iter().filter_map(|&i| self.labels.get(i.0))
     }
 
     /// Returns `true` when a graph is acyclic.
@@ -70,7 +74,7 @@ impl<T> DiGraph<T> {
 
     /// Returns the first found cycle.
     #[must_use]
-    pub fn cycle(&self) -> Option<Vec<usize>> {
+    pub fn cycle(&self) -> Option<Vec<VertexId>> {
         let (_, degree) = self.analyze();
         let (id, _) = degree.iter().enumerate().find(|&(_, &d)| d > 0)?;
         Some(self.build(id, &degree))
@@ -81,7 +85,7 @@ impl<T> DiGraph<T> {
     /// # Errors
     ///
     /// When the graph is not acyclic, returns the first found cycle.
-    pub fn sort(&self) -> Result<Vec<usize>, Vec<usize>> {
+    pub fn sort(&self) -> Result<Vec<VertexId>, Vec<VertexId>> {
         let (sorted, degree) = self.analyze();
         if let Some((id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) {
             Err(self.build(id, &degree))
@@ -91,10 +95,10 @@ impl<T> DiGraph<T> {
     }
 
     /// Builds a cycle starting from a given vertex.
-    fn build(&self, mut id: usize, degree: &[usize]) -> Vec<usize> {
+    fn build(&self, mut id: usize, degree: &[usize]) -> Vec<VertexId> {
         let mut position: Vec<Option<usize>> = vec![None; degree.len()];
         position[id] = Some(0);
-        let mut cycle = vec![id];
+        let mut cycle = vec![VertexId(id)];
         let mut predecessor;
         loop {
             predecessor = self.predecessors[id]
@@ -106,7 +110,7 @@ impl<T> DiGraph<T> {
                 break;
             }
             position[predecessor] = Some(cycle.len());
-            cycle.push(predecessor);
+            cycle.push(VertexId(predecessor));
             id = predecessor;
         }
         cycle.drain(..position[predecessor].unwrap());
@@ -115,9 +119,9 @@ impl<T> DiGraph<T> {
     }
 
     /// Analyzes the graph using Kahn's algorithm.
-    fn analyze(&self) -> (Vec<usize>, Vec<usize>) {
+    fn analyze(&self) -> (Vec<VertexId>, Vec<usize>) {
         let count = self.predecessors.len();
-        let mut sorted: Vec<usize> = Vec::with_capacity(count);
+        let mut sorted = Vec::with_capacity(count);
         let mut starting = vec![];
         let mut remaining = vec![];
         let mut degree: Vec<usize> = self.predecessors.iter().map(Vec::len).collect();
@@ -128,7 +132,7 @@ impl<T> DiGraph<T> {
         }
         while !starting.is_empty() {
             for &i in &starting {
-                sorted.push(i);
+                sorted.push(VertexId(i));
                 for &j in &self.successors[i] {
                     degree[j] -= 1;
                     if degree[j] == 0 {

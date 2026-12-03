@@ -1,11 +1,26 @@
 /// Directed graph.
-#[derive(Debug, Default, Clone)]
+#[derive(Debug, Clone)]
 pub struct DiGraph {
     successors: Vec<Vec<usize>>,
     predecessors: Vec<Vec<usize>>,
 }
 
+impl Default for DiGraph {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl DiGraph {
+    /// Creates an empty graph.
+    #[must_use]
+    pub const fn new() -> Self {
+        Self {
+            successors: Vec::new(),
+            predecessors: Vec::new(),
+        }
+    }
+
     /// Creates a vertex.
     pub fn vertex(&mut self) -> usize {
         self.successors.push(Vec::new());

@@ -16,11 +16,7 @@ impl<T: Copy> DiGraph<T> {
     /// Returns copied labels for specified vertices.
     #[must_use]
     pub fn labels_copied(&self, vertices: impl AsRef<[usize]>) -> Vec<T> {
-        vertices
-            .as_ref()
-            .iter()
-            .map(|&i| self.labels[i].to_owned())
-            .collect()
+        vertices.as_ref().iter().map(|&i| self.labels[i]).collect()
     }
 }
 

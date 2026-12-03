@@ -87,6 +87,33 @@ fn _0009() {
 
 #[test]
 fn _0010() {
+    let mut g = DiGraph::<&'static str>::default();
+    let v1 = g.add_vertex("A");
+    let v2 = g.add_vertex("B");
+    let v3 = g.add_vertex("C");
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v1, v3);
+    assert_eq!(vec!["A", "B", "C"], g.labels_copied(g.sort()));
+}
+
+#[test]
+fn _0011() {
+    let mut g = DiGraph::<String>::default();
+    let v1 = g.add_vertex("A".to_string());
+    let v2 = g.add_vertex("B".to_string());
+    let v3 = g.add_vertex("C".to_string());
+    g.add_edge(v1, v2);
+    g.add_edge(v2, v3);
+    g.add_edge(v1, v3);
+    assert_eq!(
+        vec!["A".to_string(), "B".to_string(), "C".to_string()],
+        g.labels_cloned(g.sort())
+    );
+}
+
+#[test]
+fn _0012() {
     let mut g = DiGraph::<u8>::default();
     let v1 = g.add_vertex(1);
     let v2 = g.add_vertex(2);
@@ -100,7 +127,7 @@ fn _0010() {
 }
 
 #[test]
-fn _0011() {
+fn _0013() {
     let mut g = DiGraph::<f64>::default();
     let v0 = g.add_vertex(0.0);
     let v1 = g.add_vertex(0.1);
@@ -119,7 +146,7 @@ fn _0011() {
 }
 
 #[test]
-fn _0012() {
+fn _0014() {
     struct Val(u8);
     let mut g = DiGraph::<Val>::new();
     let v0 = g.add_vertex(Val(0));
@@ -135,6 +162,6 @@ fn _0012() {
     g.add_edge(v4, v0);
     g.add_edge(v0, v5);
     g.add_edge(v5, v4);
-    let cycle: Vec<u8> = g.labels(g.cycle()).iter().map(|&v| v.0).collect();
+    let cycle: Vec<u8> = g.labels(g.cycle()).iter().map(|v| v.0).collect();
     assert_eq!(vec![3, 2, 1], cycle);
 }

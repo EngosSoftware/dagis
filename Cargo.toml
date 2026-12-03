@@ -1,6 +1,6 @@
 [package]
 name = "dagis"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Dariusz Depta <depta@engos.de>"]
 description = "A fast directed acyclic graph (DAG) checker"
 documentation = "https://docs.rs/dagis"

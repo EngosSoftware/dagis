@@ -62,15 +62,14 @@ impl<T> DiGraph<T> {
     /// Returns `true` when a graph is acyclic.
     #[must_use]
     pub fn is_acyclic(&self) -> bool {
-        let (_, degree) = self.search();
-        degree.iter().all(|&d| d == 0)
+        self.search().1.iter().all(|&d| d == 0)
     }
 
     /// Returns the first found cycle.
     #[allow(clippy::missing_panics_doc)]
     #[must_use]
     pub fn cycle(&self) -> Vec<usize> {
-        let (_, degree) = self.search();
+        let degree = self.search().1;
         let Some((mut id, _)) = degree.iter().enumerate().find(|&(_, &d)| d > 0) else {
             return vec![];
         };
